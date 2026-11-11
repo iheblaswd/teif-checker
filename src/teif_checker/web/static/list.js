@@ -19,7 +19,10 @@
 
   TEIF.on("invoices", (state) => {
     const currentId = state.current ? state.current.invoice.id : null;
-    TEIF.$("invoice-list").replaceChildren(...state.invoices.map((invoice) => row(invoice, invoice.id === currentId)));
+    const shown = state.invoices.filter((invoice) => !TEIF.matches || TEIF.matches(invoice));
+    TEIF.$("invoice-list").replaceChildren(...shown.map((invoice) => row(invoice, invoice.id === currentId)));
     TEIF.$("list-empty").hidden = state.invoices.length > 0 || Boolean(state.counts.all);
+    const noMatch = TEIF.$("search-empty");
+    if (noMatch) noMatch.hidden = shown.length > 0 || state.invoices.length === 0;
   });
 })();
