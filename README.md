@@ -176,7 +176,10 @@ invoicing packages.
 
 - The signature check covers structure only. Digests are not recomputed and
   the certificate chain is not verified; TTN does both on receipt.
-- The schema is TEIF 1.8.8. A newer TTN release needs new schema files.
+- The schema is TEIF 1.8.8. Software vendors already generate TEIF 1.8.9, whose
+  official schema is not bundled yet. A 1.8.9 file is checked with the 1.8.8
+  rules and gets a warning saying so instead of a rejection; the verdict may
+  differ from TTN's until the 1.8.9 schema is added.
 - Tax checks are sanity checks, not tax advice. Rates and the stamp duty live
   in `src/teif_checker/data/fiscal_tn.json` and must be reviewed after each
   finance law. The stamp duty amount in particular should be confirmed with

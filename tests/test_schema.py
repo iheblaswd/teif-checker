@@ -47,3 +47,20 @@ def test_every_schema_error_is_reported_at_once(valid_xml):
 
 def test_identifier_assertions_are_left_to_the_tax_id_rule(valid_xml):
     assert codes(valid_xml.replace("1234567RAM000", "123")) == []
+
+
+def test_newer_version_is_a_warning_not_a_rejection(valid_xml):
+    from teif_checker.engine import check
+    result = check(valid_xml.replace('version="1.8.8"', 'version="1.8.9"'))
+    assert result.valid and [f.code for f in result.warnings] == ["W_VER_001"]
+    assert "1.8.9" in result.warnings[0].message and "1.8.8" in result.warnings[0].message
+
+
+def test_newer_version_still_gets_every_other_check(valid_xml):
+    xml = valid_xml.replace('version="1.8.8"', 'version="1.8.9"').replace(">800.000<", ">800,000<")
+    assert sorted(codes(xml)) == ["E_XSD_005", "W_VER_001"]
+
+
+def test_unknown_or_older_version_is_still_an_error(valid_xml):
+    assert codes(valid_xml.replace('version="1.8.8"', 'version="1.7.0"')) == ["E_XSD_004"]
+    assert codes(valid_xml.replace('version="1.8.8"', 'version="latest"')) == ["E_XSD_004"]
