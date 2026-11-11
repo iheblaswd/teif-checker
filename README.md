@@ -130,6 +130,9 @@ What it does:
 - **Ask** the assistant about the invoice or about one selected problem.
 - **Audit**: problems ranked by the number of invoices they touch, with links
   to those invoices.
+- **Customers**: the customers found on the invoices, with their number of
+  invoices, the amount invoiced, and the customer records to fix (wrong
+  matricule, missing address) listed first.
 - French and English.
 
 What to know before using it with real data:

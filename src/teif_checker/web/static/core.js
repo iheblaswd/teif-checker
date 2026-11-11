@@ -1,7 +1,7 @@
 // Core: page state, API calls, events and view switching.
 // Each feature lives in its own file and subscribes with TEIF.on(event, fn):
 //   "invoices" the list changed      "detail"  the open invoice changed
-//   "finding"  a problem was selected "view"   invoices <-> audit
+//   "finding"  a problem was selected "view"   invoices / audit / clients
 //   "lang"     the language changed
 (function () {
   const state = (TEIF.state = {
@@ -86,10 +86,13 @@
 
   TEIF.setView = function (view) {
     state.view = view;
-    const audit = view === "audit";
-    $("list-pane").hidden = audit;
-    $("detail-pane").hidden = audit;
-    $("audit-pane").hidden = !audit;
+    const invoices = view === "invoices";
+    $("list-pane").hidden = !invoices;
+    $("detail-pane").hidden = !invoices;
+    ["audit", "clients"].forEach((name) => {
+      const pane = $(name + "-pane");
+      if (pane) pane.hidden = view !== name;
+    });
     document.querySelectorAll(".nav-item").forEach((item) => {
       if (item.dataset.view === view) item.setAttribute("aria-current", "page");
       else item.removeAttribute("aria-current");
