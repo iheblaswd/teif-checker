@@ -17,8 +17,10 @@
 
     const meta = el("div", "meta");
     meta.append(el("span", "pill " + finding.severity, TEIF.t("severity")[finding.severity] || finding.severity));
-    const where = finding.line ? " · " + TEIF.t("line") + " " + finding.line : "";
-    meta.append(el("span", "note", finding.code + where));
+    const lines = (finding.lines || []).join(", ");
+    const where = lines ? " · " + TEIF.t("line") + " " + lines : "";
+    const times = finding.count > 1 ? " · " + finding.count + " " + TEIF.t("times") : "";
+    meta.append(el("span", "note", finding.code + where + times));
     button.append(meta, el("div", "title", finding.message));
     if (finding.why) button.append(el("div", "muted", finding.why));
     if (finding.fix) {

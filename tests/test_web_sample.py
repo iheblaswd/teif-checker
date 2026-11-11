@@ -1,10 +1,10 @@
 from .webclient import client
 
 
-def test_sample_invoice_shows_one_error_and_three_warnings():
+def test_sample_invoice_shows_one_error_and_two_warnings():
     xml = client.get("/api/sample").text
     report = client.post("/api/check", content=xml.encode()).json()
-    assert (report["errors"], report["warnings"]) == (1, 3)
+    assert (report["errors"], report["warnings"]) == (1, 2)
     assert {"E_XSD_005", "W_MF_003", "W_AMT_001"} <= {f["code"] for f in report["findings"]}
 
 

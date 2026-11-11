@@ -32,6 +32,7 @@ TEIF.strings = {
     unsignedHint: "à signer avant l'envoi",
     severity: { error: "Bloquant", warning: "À vérifier", info: "Information" },
     line: "ligne",
+    times: "fois",
     fix: "Correction : ",
     inferred: "Contrôle de cohérence déduit des définitions officielles : aucun texte ne l'impose.",
     nothing: "Aucun problème détecté : TTN devrait accepter ce fichier.",

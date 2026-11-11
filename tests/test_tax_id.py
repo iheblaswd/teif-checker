@@ -31,7 +31,15 @@ def test_secondary_establishment_needs_category_e(valid_xml):
 
 
 def test_typo_caught_by_the_control_key(valid_xml):
-    assert run(tax_id, valid_xml.replace("7654321CAM000", "7654312CAM000")) == ["W_MF_003", "W_MF_003"]
+    from teif_checker.loader import load
+    doc, _ = load(valid_xml.replace("7654321CAM000", "7654312CAM000"))
+    (finding,) = tax_id.check(doc)  # header and partner carry the same typo: one finding
+    assert finding.code == "W_MF_003" and "2 emplacement" in finding.message
+
+
+def test_two_different_wrong_identifiers_are_two_findings(valid_xml):
+    xml = valid_xml.replace("7654321CAM000", "7654312CAM000").replace("1234567RAM000", "1234567AAM000")
+    assert run(tax_id, xml) == ["W_MF_003", "W_MF_003"]
 
 
 def test_cin_and_residence_permit(valid_xml):

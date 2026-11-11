@@ -33,9 +33,10 @@ RULES = {
         en='"{value}" is valid per the Guide but will be rejected by the TTN schema: {detail}.'),
     "W_MF_003": RuleInfo(WARNING, LAYER, "clé de contrôle du matricule fiscal (modulo 23)",
         fr="La clé de contrôle de « {value} » devrait être « {expected} » et non « {found} » : "
-           "le matricule contient probablement une faute de saisie.",
+           "le matricule contient probablement une faute de saisie ({places} emplacement(s) "
+           "dans le fichier).",
         en='The control key of "{value}" should be "{expected}", not "{found}": '
-           "the identifier probably contains a typo.",
+           "the identifier probably contains a typo ({places} place(s) in the file).",
         inferred=True),
 }
 
@@ -103,13 +104,18 @@ def check(doc: Document) -> list[Finding]:
                                         type=kind, expected=_EXPECTED[kind][lang]))
 
     # The control key is checked on every Tunisian matricule in the file,
-    # including partners the schema does not look at.
+    # including partners the schema does not look at. The same identifier
+    # usually appears several times (header and partner section): it is one
+    # mistake, so it is reported once, with the number of places.
+    wrong: dict[str, list] = {}
     for node in doc.xpath("//*[@type='I-01'][self::MessageSenderIdentifier or "
                           "self::MessageRecieverIdentifier or self::PartnerIdentifier]"):
         value = (node.text or "").strip()
-        if re.fullmatch(r"[0-9]{7}[A-Z].*", value):
-            expected = control_key(value[:7])
-            if value[7] in KEY_ALPHABET and value[7] != expected:
-                findings.append(doc.finding("W_MF_003", RULES["W_MF_003"], node, value=value,
-                                            expected=expected, found=value[7]))
+        if (re.fullmatch(r"[0-9]{7}[A-Z].*", value) and value[7] in KEY_ALPHABET
+                and value[7] != control_key(value[:7])):
+            wrong.setdefault(value, []).append(node)
+    for value, nodes in wrong.items():
+        findings.append(doc.finding("W_MF_003", RULES["W_MF_003"], nodes[0], value=value,
+                                    expected=control_key(value[:7]), found=value[7],
+                                    places=len(nodes)))
     return findings
