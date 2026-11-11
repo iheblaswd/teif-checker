@@ -103,39 +103,56 @@ for finding in result.findings:
 
 ## The web interface
 
-A page with the compliance report on the left and an agent on the right that
-answers questions about it.
+A workspace for a small business: every imported invoice with its verdict,
+the detail of one invoice with an assistant that answers questions about it,
+and an audit across all of them.
 
-![The report with the agent panel](docs/interface.png)
+![The workspace: invoice list, check of one invoice, assistant](docs/interface.png)
 
 ```bash
 pip install -e ".[web]"
 teif-web                         # http://127.0.0.1:8000
 ```
 
-Drop a TEIF file, or click "Essayer l'exemple". Select a problem and ask a
-question about it; with nothing selected the agent answers about the whole
-report. French and English.
+If your computer blocks the `teif-web` launcher, run
+`python -m teif_checker.web.app` instead.
 
-How the agent works:
+What it does:
 
-- The engine decides what is wrong. The agent only explains: it receives the
-  findings and their explanations and is instructed to answer from them, never
-  to add or dismiss a problem, to flag inferred checks as such and not to give
-  tax advice. Text from the invoice is passed as data, not instructions.
-- With `ANTHROPIC_API_KEY` set, answers are written by Claude (model
-  `claude-haiku-5-5` by default, change it with `TEIF_AGENT_MODEL`). Each
+- **Import** one or several TEIF files, or a ZIP of them, by button or drag
+  and drop. "Exemples" loads five fictitious invoices.
+- **List** the invoices with their verdict (rejected, to review, compliant)
+  and filter by verdict.
+- **Open** an invoice: customer, amount, where it stands on the way to TTN
+  (generated, checked, signed, filed), and each problem with its explanation
+  and fix. Signing and filing are read from the file itself.
+- **Ask** the assistant about the invoice or about one selected problem.
+- **Audit**: problems ranked by the number of invoices they touch, with links
+  to those invoices.
+- French and English.
+
+What to know before using it with real data:
+
+- **One workspace, no accounts.** Anyone who can reach the page sees every
+  invoice. The server listens on 127.0.0.1 only by default; do not expose it
+  on a network as it is.
+- **Invoices are stored** in a SQLite file under `TEIF_DATA_DIR` (default
+  `~/.teif-checker`) until you delete them from the page. Nothing is sent
+  anywhere unless the AI assistant is enabled.
+- **The assistant.** The engine decides what is wrong; the assistant only
+  explains. With `ANTHROPIC_API_KEY` set, answers are written by Claude (model
+  `claude-haiku-5-5` by default, `TEIF_AGENT_MODEL` to change it): each
   question is billed to that key, and the findings plus a few lines of the
-  invoice around the selected problem are sent to Anthropic's API. Do not
-  expose the page publicly with your key without a usage limit.
-- Without a key, the agent replies from the explanation catalogue and says
-  so. It cannot answer a free question in that mode.
-- The server keeps nothing: no invoice and no conversation is stored.
+  invoice are sent to Anthropic's API. Without a key it replies from the
+  explanation catalogue, says so, and cannot answer a free question.
+- **ZIP archives** are read in memory with limits on the number and size of
+  entries; entry names are never used as file paths.
 
-What is tested: the API, the prompt the model receives, the fallback, and the
-page in a real browser in catalogue mode. The live call to Claude was not
-exercised during development (no key was available), so try it with your own
-key before a demo.
+What is tested: the API, the storage, the ZIP limits, the prompt the model
+receives and its fallback, and the page in a real browser in catalogue mode
+(import, filter, ZIP, audit, delete, English, phone width). The live call to
+Claude was not exercised during development (no key was available), so try it
+with your own key before a demo.
 
 ## The Claude plugin
 
