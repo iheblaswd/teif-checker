@@ -1,0 +1,19 @@
+/* Narrow screens: the three columns stack, the sidebar becomes a top bar. */
+@media (max-width: 1040px) {
+  .app { grid-template-columns: 1fr; }
+  .side { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 10px 14px; }
+  .brand { padding: 0 10px 0 4px; }
+  .lang { margin-top: 0; }
+  .side-foot { margin: 0; flex-basis: 100%; }
+  .list-pane { border-right: 0; border-bottom: 1px solid var(--line); }
+  .audit-pane { grid-column: auto; }
+  .detail-pane, .audit-pane, .list-pane { padding: 16px; }
+}
+@media (max-width: 520px) {
+  h2 { font-size: 22px; }
+  .ask { flex-wrap: wrap; }
+  .ask .button { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
