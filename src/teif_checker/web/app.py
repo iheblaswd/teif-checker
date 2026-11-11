@@ -24,6 +24,7 @@ from .routes import invoice_delete
 from .routes import invoice_detail
 from .routes import invoice_import
 from .routes import invoice_list
+from .routes import invoice_sample
 from .routes import invoice_zip
 from .routes import pages
 from .routes import sample
@@ -45,6 +46,7 @@ app.include_router(invoice_detail.router)
 app.include_router(invoice_delete.router)
 app.include_router(invoice_zip.router)
 app.include_router(audit.router)
+app.include_router(invoice_sample.router)
 pages.mount(app)
 
 
