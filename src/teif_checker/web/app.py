@@ -18,6 +18,7 @@ from fastapi import FastAPI
 from .. import __version__
 from . import agent
 from .routes import ask
+from .routes import audit
 from .routes import check
 from .routes import invoice_delete
 from .routes import invoice_detail
@@ -43,6 +44,7 @@ app.include_router(invoice_list.router)
 app.include_router(invoice_detail.router)
 app.include_router(invoice_delete.router)
 app.include_router(invoice_zip.router)
+app.include_router(audit.router)
 pages.mount(app)
 
 
