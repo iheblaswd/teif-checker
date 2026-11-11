@@ -16,6 +16,7 @@ from fastapi import FastAPI
 
 from .. import __version__
 from . import agent
+from .routes import ask
 from .routes import check
 from .routes import sample
 
@@ -29,6 +30,7 @@ def health() -> dict[str, Any]:
 
 app.include_router(check.router)
 app.include_router(sample.router)
+app.include_router(ask.router)
 
 
 def main() -> None:
