@@ -23,7 +23,7 @@ def test_no_seller(valid_xml):
 
 
 def test_sender_differs_from_seller(valid_xml):
-    xml = valid_xml.replace('<PartnerIdentifier type="I-01">1234567RAM000', '<PartnerIdentifier type="I-01">7654321CAM000')
+    xml = valid_xml.replace('<PartnerIdentifier type="I-01">1234567RAM000', '<PartnerIdentifier type="I-01">0736202XAM000')
     assert run(parties, xml) == ["W_PARTY_002"]
 
 
@@ -43,3 +43,7 @@ def test_missing_words_follow_the_language(valid_xml):
     from teif_checker.loader import load
     doc, _ = load(valid_xml.replace(ADDRESS, ""), lang="en")
     assert "address" in parties.check(doc)[0].message
+
+
+def test_seller_and_customer_with_the_same_identifier(valid_xml):
+    assert run(parties, valid_xml.replace("7654321CAM000", "1234567RAM000")) == ["W_PARTY_005"]

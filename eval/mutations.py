@@ -126,6 +126,8 @@ MUTATIONS: list[Mutation] = [
 """, "")),
     Mutation("seller-differs-from-sender", "W_PARTY_002",
              swap('<PartnerIdentifier type="I-01">1234567RAM000', '<PartnerIdentifier type="I-01">7654321CAM000')),
+    Mutation("customer-is-the-seller", "W_PARTY_005", swap("7654321CAM000", "1234567RAM000", 2),
+             description="customer record created with the seller's own matricule"),
     Mutation("no-customer", "W_PARTY_003", swap('functionCode="I-64"', 'functionCode="I-65"')),
     Mutation("customer-without-address", "W_PARTY_004",
              swap("""          <PartnerAdresses lang="fr">

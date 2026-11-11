@@ -498,5 +498,15 @@
       "why": "TTN regularly publishes new versions of the format. This tool ships the schema of one specific version: for a newer one it cannot guarantee that its verdict is TTN's, either way.",
       "fix": "Nothing to fix in the invoice. Update the tool with the new version's schema, or validate the file on TTN's test environment."
     }
+  },
+  "W_PARTY_005": {
+    "fr": {
+      "why": "Le même matricule figure comme vendeur et comme client. C'est presque toujours une fiche client créée avec le matricule de votre propre entreprise, ou une facture de test. TTN ne le détecte pas, mais la facture ne désigne pas le vrai client.",
+      "fix": "Corrigez le matricule dans la fiche du client."
+    },
+    "en": {
+      "why": "The same identifier appears as seller and as customer. It is almost always a customer record created with your own company's identifier, or a test invoice. TTN does not detect it, but the invoice does not name the real customer.",
+      "fix": "Fix the identifier in the customer's record."
+    }
   }
 }
