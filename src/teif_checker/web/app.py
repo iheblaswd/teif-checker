@@ -4,7 +4,8 @@
     teif-web                      # http://127.0.0.1:8000
 
 Set ANTHROPIC_API_KEY to let the agent answer free questions; without it the
-agent replies from the explanation catalogue.
+agent replies from the explanation catalogue. Imported invoices are kept in
+TEIF_DATA_DIR (default ~/.teif-checker).
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from .. import __version__
 from . import agent
 from .routes import ask
 from .routes import check
+from .routes import invoice_import
 from .routes import pages
 from .routes import sample
 
@@ -32,6 +34,7 @@ def health() -> dict[str, Any]:
 app.include_router(check.router)
 app.include_router(sample.router)
 app.include_router(ask.router)
+app.include_router(invoice_import.router)
 pages.mount(app)
 
 
