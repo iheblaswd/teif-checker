@@ -42,7 +42,7 @@ Three things make TEIF files hard to get right:
 | Parties | `E_STRUCT_*`, `W_PARTY_*`, `W_DOC_*` | no customer, customer without address, sender ≠ seller |
 | Signature | `E_SIG_*` | wrong algorithm, missing transform, missing certificate |
 
-49 rules in all. Each one names its source (schema, Guide section, tax code).
+51 rules in all. Each one names its source (schema, Guide section, tax code).
 Errors (`E_`) mean TTN will reject the file. Warnings (`W_`) mean the file
 goes through but something is probably wrong. Checks that no official text
 mandates are flagged as *inferred* and are never errors.
@@ -157,10 +157,10 @@ python -m eval.evaluate
 ```
 
 The evaluation takes two clean reference invoices, injects one defect at a
-time (49 defects covering 44 of the 49 rules) and checks that the expected
+time (51 defects covering 46 of the 51 rules) and checks that the expected
 code is raised.
 
-- Seeded defects detected: 49 of 49.
+- Seeded defects detected: 51 of 51.
 - Errors or warnings raised on the two clean invoices: 0.
 
 Read these numbers for what they are: the defects were written by the author
@@ -169,7 +169,10 @@ do, not how the tool behaves on invoices from real software. As an outside
 check, the engine was also run once on the 55 fixtures of
 [tn-einvoice-validator](https://github.com/ayoubgaouet/tn-einvoice-validator)
 and gave the same accept/reject verdict on all of them (43 rejected, 12
-accepted). The next step is a corpus of real invoices from several
+accepted). A first real invoice, from an invoicing package, exposed two
+defects the seeded corpus could not: a false rejection of TEIF 1.8.9 and the
+same problem reported four times. Both are fixed and covered by tests. The
+next step is a corpus of real invoices from several
 invoicing packages.
 
 ## Limits

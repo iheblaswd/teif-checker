@@ -36,6 +36,11 @@ RULES = {
     "W_PARTY_004": RuleInfo(WARNING, LAYER, ART18, inferred=True,
         fr="Le client n'a pas de {missing} : c'est une mention obligatoire de la facture.",
         en="The customer has no {missing}: it is a mandatory mention of the invoice."),
+    "W_PARTY_005": RuleInfo(WARNING, LAYER, "cohérence vendeur / client", inferred=True,
+        fr="Le vendeur et le client ont le même identifiant ({value}) : une entreprise ne se "
+           "facture pas à elle-même.",
+        en="The seller and the customer have the same identifier ({value}): a company does not "
+           "invoice itself."),
 }
 
 _SELLERS = ("I-62", "I-63", "I-66")
@@ -76,6 +81,12 @@ def check(doc: Document) -> list[Finding]:
                                         sender=sender, seller=", ".join(sorted(identifiers))))
 
     buyers = _partners(doc, _BUYERS)
+    seller_ids = {doc.text(doc.first("Nad/PartnerIdentifier", s)) for s in sellers} - {""}
+    for buyer in buyers:
+        identifier = doc.text(doc.first("Nad/PartnerIdentifier", buyer))
+        if identifier in seller_ids:
+            findings.append(doc.finding("W_PARTY_005", RULES["W_PARTY_005"], buyer, value=identifier))
+            break
     if not buyers:
         findings.append(doc.finding("W_PARTY_003", RULES["W_PARTY_003"], section))
     for buyer in buyers:
