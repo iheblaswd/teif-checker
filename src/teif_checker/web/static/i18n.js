@@ -45,7 +45,7 @@ TEIF.strings = {
     suggestAll: ["Pourquoi TTN rejetterait cette facture ?", "Par quoi dois-je commencer ?"],
     suggestSelected: ["Comment je corrige ça dans mon logiciel ?", "Est-ce grave si je l'envoie comme ça ?"],
     remove: "Supprimer cette facture",
-    clearAll: "Supprimer toutes les factures",
+    clearAll: "Tout supprimer",
     clearConfirm: "Supprimer les {n} factures",
     clearWarning: "Cette action est définitive : les fichiers importés sont effacés de cet ordinateur.",
     removeConfirm: "Confirmer la suppression",
