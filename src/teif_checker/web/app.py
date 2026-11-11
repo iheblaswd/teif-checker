@@ -19,6 +19,7 @@ from .. import __version__
 from . import agent
 from .routes import ask
 from .routes import check
+from .routes import invoice_detail
 from .routes import invoice_import
 from .routes import invoice_list
 from .routes import pages
@@ -37,6 +38,7 @@ app.include_router(sample.router)
 app.include_router(ask.router)
 app.include_router(invoice_import.router)
 app.include_router(invoice_list.router)
+app.include_router(invoice_detail.router)
 pages.mount(app)
 
 
