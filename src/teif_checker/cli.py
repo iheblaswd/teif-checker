@@ -9,6 +9,7 @@ from pathlib import Path
 
 from . import __version__
 from .engine import check
+from .explain import render_markdown
 from .report import render_text
 
 
@@ -20,6 +21,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("files", nargs="+", type=Path, help="TEIF XML file(s) to check")
     parser.add_argument("--lang", choices=["fr", "en"], default="fr")
     parser.add_argument("--json", action="store_true", help="machine-readable output")
+    parser.add_argument("--explain", action="store_true",
+                        help="business-language report: why each problem matters and how to fix it")
     parser.add_argument("--version", action="version", version=f"teif-check {__version__}")
     return parser
 
@@ -34,6 +37,8 @@ def main(argv: list[str] | None = None) -> int:
         results.append(check(path, lang=args.lang))
     if args.json:
         print(json.dumps([r.to_dict() for r in results], ensure_ascii=False, indent=2))
+    elif args.explain:
+        print("\n\n".join(render_markdown(r, args.lang) for r in results))
     else:
         print("\n\n".join(render_text(r, args.lang) for r in results))
     return 0 if all(r.valid for r in results) else 1

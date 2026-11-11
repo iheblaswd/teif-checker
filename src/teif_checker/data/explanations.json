@@ -1,0 +1,492 @@
+{
+  "E_XML_001": {
+    "fr": {
+      "why": "Le fichier est abîmé ou incomplet : aucun logiciel ne peut le lire, TTN non plus.",
+      "fix": "Régénérez la facture depuis votre logiciel de facturation. Si le fichier a été modifié à la main, vérifiez qu'aucune balise n'a été coupée."
+    },
+    "en": {
+      "why": "The file is damaged or incomplete: no software can read it, and neither can TTN.",
+      "fix": "Regenerate the invoice from your invoicing software. If the file was edited by hand, check that no tag was cut."
+    }
+  },
+  "E_XML_002": {
+    "fr": {
+      "why": "Le fichier ne contient rien.",
+      "fix": "L'export a échoué : relancez-le et vérifiez la taille du fichier."
+    },
+    "en": {
+      "why": "The file contains nothing.",
+      "fix": "The export failed: run it again and check the file size."
+    }
+  },
+  "E_XML_003": {
+    "fr": {
+      "why": "Les accents et les caractères arabes seront illisibles côté TTN, et la signature électronique calculée sur un autre encodage sera invalide.",
+      "fix": "Réglez l'export de votre logiciel sur UTF-8."
+    },
+    "en": {
+      "why": "Accents and Arabic characters will be unreadable on TTN's side, and a signature computed on another encoding will be invalid.",
+      "fix": "Set your software's export encoding to UTF-8."
+    }
+  },
+  "E_XSD_001": {
+    "fr": {
+      "why": "Ce fichier n'est pas une facture au format tunisien TEIF. Un format étranger (UBL, Factur-X) ou un export générique n'est pas accepté par El Fatoora.",
+      "fix": "Utilisez l'export TEIF de votre logiciel, ou un logiciel compatible TTN."
+    },
+    "en": {
+      "why": "This file is not an invoice in the Tunisian TEIF format. A foreign format (UBL, Factur-X) or a generic export is not accepted by El Fatoora.",
+      "fix": "Use your software's TEIF export, or TTN-compatible software."
+    }
+  },
+  "E_XSD_002": {
+    "fr": {
+      "why": "Une information technique obligatoire manque : TTN rejettera le fichier à la réception.",
+      "fix": "C'est un défaut du logiciel qui génère le fichier : transmettez ce message à votre éditeur ou à votre intégrateur."
+    },
+    "en": {
+      "why": "A mandatory technical piece of information is missing: TTN will reject the file on receipt.",
+      "fix": "This is a defect in the software generating the file: forward this message to your vendor or integrator."
+    }
+  },
+  "E_XSD_003": {
+    "fr": {
+      "why": "Le format TEIF impose un ordre strict des rubriques. Une rubrique est manquante, en trop, ou au mauvais endroit.",
+      "fix": "Défaut du générateur : la rubrique indiquée doit être déplacée ou ajoutée par votre éditeur ou intégrateur."
+    },
+    "en": {
+      "why": "TEIF imposes a strict order of sections. One is missing, extra, or misplaced.",
+      "fix": "Generator defect: the section named must be moved or added by your vendor or integrator."
+    }
+  },
+  "E_XSD_004": {
+    "fr": {
+      "why": "TTN n'accepte que des codes issus de ses listes officielles (type de document, langue, rôle du partenaire, type de taxe…).",
+      "fix": "Remplacez la valeur par l'un des codes de la liste indiquée. Souvent, c'est un paramétrage à corriger une fois dans le logiciel."
+    },
+    "en": {
+      "why": "TTN only accepts codes from its official lists (document type, language, partner role, tax type…).",
+      "fix": "Replace the value with one of the codes listed. This is usually a one-off setting to fix in the software."
+    }
+  },
+  "E_XSD_005": {
+    "fr": {
+      "why": "Un montant ou une valeur n'est pas écrit comme TTN l'attend. Cas le plus fréquent : une virgule au lieu d'un point comme séparateur décimal.",
+      "fix": "Écrivez les montants avec un point et sans espace ni séparateur de milliers : 1250.500."
+    },
+    "en": {
+      "why": "An amount or value is not written the way TTN expects. Most common case: a comma instead of a dot as decimal separator.",
+      "fix": "Write amounts with a dot and no spaces or thousands separators: 1250.500."
+    }
+  },
+  "E_XSD_006": {
+    "fr": {
+      "why": "Une information obligatoire est vide (par exemple le numéro de facture).",
+      "fix": "Renseignez la valeur dans votre logiciel puis régénérez la facture."
+    },
+    "en": {
+      "why": "A mandatory piece of information is empty (for example the invoice number).",
+      "fix": "Fill in the value in your software, then regenerate the invoice."
+    }
+  },
+  "E_XSD_007": {
+    "fr": {
+      "why": "Le texte dépasse la longueur maximale acceptée par TTN pour ce champ.",
+      "fix": "Raccourcissez la valeur (numéro de facture, désignation, adresse)."
+    },
+    "en": {
+      "why": "The text exceeds the maximum length TTN accepts for this field.",
+      "fix": "Shorten the value (invoice number, description, address)."
+    }
+  },
+  "E_XSD_008": {
+    "fr": {
+      "why": "Le fichier ne respecte pas le schéma officiel TTN.",
+      "fix": "Transmettez le détail technique à votre éditeur ou intégrateur."
+    },
+    "en": {
+      "why": "The file does not comply with TTN's official schema.",
+      "fix": "Forward the technical detail to your vendor or integrator."
+    }
+  },
+  "E_MF_001": {
+    "fr": {
+      "why": "Le matricule fiscal identifie l'entreprise auprès de l'administration. S'il est mal formé, TTN rejette la facture et le client ne peut pas déduire la TVA.",
+      "fix": "Recopiez le matricule depuis la carte d'identification fiscale, sans espace ni barre oblique : 7 chiffres, la clé, le code TVA, le code catégorie, puis 000. Exemple : 1234567RAM000."
+    },
+    "en": {
+      "why": "The matricule fiscal identifies the company to the tax administration. If malformed, TTN rejects the invoice and the customer cannot deduct VAT.",
+      "fix": "Copy the identifier from the tax identification card, without spaces or slashes: 7 digits, the key, the VAT code, the category code, then 000. Example: 1234567RAM000."
+    }
+  },
+  "W_MF_002": {
+    "fr": {
+      "why": "Votre matricule est légitime (régime forfaitaire ou établissement secondaire), mais le schéma TTN est plus strict que le Guide officiel et le refusera quand même.",
+      "fix": "Contactez le support TTN avant d'émettre : il s'agit d'une incohérence entre leurs propres documents, pas d'une erreur de votre part. En attendant, facturez depuis l'établissement principal (000) si c'est possible."
+    },
+    "en": {
+      "why": "Your identifier is legitimate (forfaitaire regime or secondary establishment), but the TTN schema is stricter than the official Guide and will still refuse it.",
+      "fix": "Contact TTN support before issuing: this is an inconsistency between their own documents, not your mistake. Meanwhile, invoice from the main establishment (000) if possible."
+    }
+  },
+  "W_MF_003": {
+    "fr": {
+      "why": "La lettre-clé d'un matricule se calcule à partir de ses 7 chiffres. Ici elle ne correspond pas : un chiffre ou la lettre a très probablement été mal saisi. TTN ne le détecte pas, et la facture risque de désigner une autre entreprise, ou aucune.",
+      "fix": "Vérifiez le matricule sur la carte d'identification fiscale du partenaire concerné et corrigez sa fiche dans votre logiciel."
+    },
+    "en": {
+      "why": "The key letter of a matricule is computed from its 7 digits. Here it does not match: a digit or the letter was very probably mistyped. TTN does not detect it, and the invoice may point to another company, or to none.",
+      "fix": "Check the identifier on the partner's tax identification card and fix their record in your software."
+    }
+  },
+  "E_REF_001": {
+    "fr": {
+      "why": "Les conditions de paiement doivent utiliser un code de la liste officielle I-11.",
+      "fix": "Choisissez le code correspondant (par exemple I-114 pour un virement bancaire, I-112 pour une date fixe)."
+    },
+    "en": {
+      "why": "Payment terms must use a code from official list I-11.",
+      "fix": "Pick the matching code (for example I-114 for a bank transfer, I-112 for a fixed date)."
+    }
+  },
+  "E_REF_002": {
+    "fr": {
+      "why": "La condition de paiement doit utiliser un code de la liste officielle I-12.",
+      "fix": "Utilisez I-121 (paiement direct) sauf cas particulier."
+    },
+    "en": {
+      "why": "The payment condition must use a code from official list I-12.",
+      "fix": "Use I-121 (direct payment) unless there is a special case."
+    }
+  },
+  "E_REF_003": {
+    "fr": {
+      "why": "Le moyen de paiement doit utiliser un code de la liste officielle I-13.",
+      "fix": "I-131 espèces, I-132 chèque, I-135 virement bancaire, I-134 prélèvement."
+    },
+    "en": {
+      "why": "The payment means must use a code from official list I-13.",
+      "fix": "I-131 cash, I-132 cheque, I-135 bank transfer, I-134 direct debit."
+    }
+  },
+  "W_SPEC_001": {
+    "fr": {
+      "why": "Ce code existe bien dans le Guide TTN, mais le schéma de la plateforme ne le connaît pas : la facture sera rejetée malgré tout.",
+      "fix": "Utilisez un code voisin accepté (par exemple I-1603 « Autre » pour une taxe) et décrivez l'élément dans le libellé, ou demandez la marche à suivre au support TTN."
+    },
+    "en": {
+      "why": "This code does exist in the TTN Guide, but the platform's schema does not know it: the invoice will be rejected anyway.",
+      "fix": "Use an accepted neighbouring code (for example I-1603 \"Autre\" for a tax) and describe the item in the label, or ask TTN support how to proceed."
+    }
+  },
+  "E_DATE_001": {
+    "fr": {
+      "why": "TTN attend les dates sous la forme jour-mois-année sur 6 chiffres, sans séparateur.",
+      "fix": "Écrivez le 2 novembre 2026 ainsi : 021126. Avec l'heure (format ddMMyyHHmm) : 0211261430."
+    },
+    "en": {
+      "why": "TTN expects dates as day-month-year on 6 digits, with no separator.",
+      "fix": "Write 2 November 2026 as 021126. With the time (ddMMyyHHmm format): 0211261430."
+    }
+  },
+  "E_DATE_002": {
+    "fr": {
+      "why": "Cette date n'existe pas (mois 13, 31 février, heure 25…). Souvent le jour et le mois ont été inversés, ou l'année est écrite en premier.",
+      "fix": "Vérifiez l'ordre : jour, puis mois, puis année sur 2 chiffres."
+    },
+    "en": {
+      "why": "This date does not exist (month 13, 31 February, hour 25…). Often day and month were swapped, or the year was written first.",
+      "fix": "Check the order: day, then month, then 2-digit year."
+    }
+  },
+  "E_DATE_003": {
+    "fr": {
+      "why": "La période de facturation a une date de fin antérieure à sa date de début.",
+      "fix": "Inversez les deux dates : début-fin."
+    },
+    "en": {
+      "why": "The billing period ends before it starts.",
+      "fix": "Swap the two dates: start-end."
+    }
+  },
+  "W_DATE_004": {
+    "fr": {
+      "why": "Une échéance antérieure à la facture rend celle-ci échue dès son émission, ce qui fausse les relances et le calcul des pénalités de retard.",
+      "fix": "Vérifiez la date d'échéance (code I-32) ou les conditions de paiement du client."
+    },
+    "en": {
+      "why": "A due date before the invoice date makes it overdue on issue, which distorts reminders and late-payment penalties.",
+      "fix": "Check the due date (code I-32) or the customer's payment terms."
+    }
+  },
+  "W_DATE_005": {
+    "fr": {
+      "why": "Une date d'émission future ou très ancienne est presque toujours une erreur de format : TTN attend jour-mois-année, et une date écrite année-mois-jour reste lisible mais désigne un autre jour. TTN ne le détecte pas.",
+      "fix": "Vérifiez la date d'émission : le 2 novembre 2026 s'écrit 021126, pas 261102."
+    },
+    "en": {
+      "why": "A future or very old issue date is almost always a format mistake: TTN expects day-month-year, and a date written year-month-day is still readable but means another day. TTN does not detect it.",
+      "fix": "Check the issue date: 2 November 2026 is written 021126, not 261102."
+    }
+  },
+  "E_NUM_001": {
+    "fr": {
+      "why": "Le taux de taxe doit être un nombre.",
+      "fix": "Écrivez 19 et non « 19% » ou « dix-neuf »."
+    },
+    "en": {
+      "why": "The tax rate must be a number.",
+      "fix": "Write 19, not \"19%\" or \"nineteen\"."
+    }
+  },
+  "E_NUM_002": {
+    "fr": {
+      "why": "Le pourcentage de remise doit être un nombre.",
+      "fix": "Écrivez 5.00 et non « 5% »."
+    },
+    "en": {
+      "why": "The discount percentage must be a number.",
+      "fix": "Write 5.00, not \"5%\"."
+    }
+  },
+  "W_AMT_001": {
+    "fr": {
+      "why": "Le total à payer ne correspond pas au hors taxe augmenté des taxes. Le client paiera un montant que la facture ne justifie pas.",
+      "fix": "Recalculez : TTC = HT + TVA + autres taxes + droit de timbre. Vérifiez qu'une remise ou une taxe n'a pas été oubliée dans les totaux."
+    },
+    "en": {
+      "why": "The amount due does not match the pre-tax total plus taxes. The customer will pay an amount the invoice does not justify.",
+      "fix": "Recompute: total = pre-tax + VAT + other taxes + stamp duty. Check that a discount or a tax was not left out of the totals."
+    }
+  },
+  "W_AMT_002": {
+    "fr": {
+      "why": "Le montant de la taxe n'est pas égal à la base multipliée par le taux. La TVA collectée déclarée sera fausse, et celle que le client déduit aussi.",
+      "fix": "Recalculez la taxe sur la base indiquée. Vérifiez le taux appliqué et l'arrondi (au millime)."
+    },
+    "en": {
+      "why": "The tax amount is not the base multiplied by the rate. The VAT you declare will be wrong, and so will the VAT your customer deducts.",
+      "fix": "Recompute the tax on the stated base. Check the rate applied and the rounding (to the millime)."
+    }
+  },
+  "W_AMT_003": {
+    "fr": {
+      "why": "Le total hors taxe de la facture n'est pas la somme de ses lignes.",
+      "fix": "Vérifiez qu'aucune ligne ne manque et que les remises sont bien reportées."
+    },
+    "en": {
+      "why": "The invoice pre-tax total is not the sum of its lines.",
+      "fix": "Check that no line is missing and that discounts are carried over."
+    }
+  },
+  "W_AMT_004": {
+    "fr": {
+      "why": "La base taxable et le montant de la taxe ont été échangés (codes I-177 et I-178). TTN accepte le fichier, mais il déclare une TVA égale au hors taxe : c'est l'erreur la plus fréquente des générateurs TEIF.",
+      "fix": "Dans le générateur, mettez la base hors taxe sous le code I-177 et le montant de la taxe sous le code I-178."
+    },
+    "en": {
+      "why": "The taxable base and the tax amount were swapped (codes I-177 and I-178). TTN accepts the file, but it declares VAT equal to the pre-tax amount: this is the most common TEIF generator mistake.",
+      "fix": "In the generator, put the pre-tax base under code I-177 and the tax amount under code I-178."
+    }
+  },
+  "W_FISC_001": {
+    "fr": {
+      "why": "Ce taux de TVA n'existe pas dans la législation en vigueur. Il s'agit souvent d'un ancien taux (6, 12 ou 18 %, supprimés en 2018) resté dans une fiche article.",
+      "fix": "Corrigez le taux de l'article ou du service concerné. Si le taux est justifié par un régime particulier, ignorez cet avertissement."
+    },
+    "en": {
+      "why": "This VAT rate does not exist in current law. It is often an old rate (6, 12 or 18%, abolished in 2018) left in a product record.",
+      "fix": "Fix the rate on the product or service. If a special regime justifies the rate, ignore this warning."
+    }
+  },
+  "W_FISC_002": {
+    "fr": {
+      "why": "Les factures supportent en principe un droit de timbre. Son absence est un motif courant de redressement.",
+      "fix": "Ajoutez le droit de timbre (taxe de code I-1601), sauf si l'opération en est exonérée (exportation par exemple)."
+    },
+    "en": {
+      "why": "Invoices normally bear a stamp duty. Its absence is a common ground for tax reassessment.",
+      "fix": "Add the stamp duty (tax code I-1601), unless the operation is exempt (export for instance)."
+    }
+  },
+  "W_FISC_003": {
+    "fr": {
+      "why": "Le montant du droit de timbre ne correspond pas au tarif paramétré.",
+      "fix": "Mettez à jour le montant du timbre dans votre logiciel. Si le tarif légal a changé, mettez à jour le fichier de paramètres fiscaux de l'outil."
+    },
+    "en": {
+      "why": "The stamp duty amount does not match the configured rate.",
+      "fix": "Update the stamp amount in your software. If the legal rate has changed, update the tool's tax parameter file."
+    }
+  },
+  "E_STRUCT_002": {
+    "fr": {
+      "why": "Sans rôle déclaré, on ne sait pas si ce partenaire est le vendeur ou le client, et tout ce qu'il contient échappe aux contrôles de TTN.",
+      "fix": "Ajoutez le rôle : I-62 fournisseur, I-64 client."
+    },
+    "en": {
+      "why": "Without a declared role, nobody knows whether this partner is the seller or the customer, and everything inside it escapes TTN's checks.",
+      "fix": "Add the role: I-62 supplier, I-64 customer."
+    }
+  },
+  "W_STRUCT_001": {
+    "fr": {
+      "why": "Le Guide TTN déclare les conditions de paiement obligatoires, même si le schéma les tolère absentes.",
+      "fix": "Ajoutez les conditions de paiement (élément Pyt avec un code I-11)."
+    },
+    "en": {
+      "why": "The TTN Guide marks payment terms as mandatory, even though the schema tolerates their absence.",
+      "fix": "Add the payment terms (Pyt element with an I-11 code)."
+    }
+  },
+  "W_DOC_001": {
+    "fr": {
+      "why": "Le numéro de facture sert à nommer le fichier envoyé à TTN, et un nom de fichier ne peut pas contenir de barre oblique.",
+      "fix": "Remplacez « / » par « - » dans votre numérotation (FA-2026-042 au lieu de FA/2026/042)."
+    },
+    "en": {
+      "why": "The invoice number is used to name the file sent to TTN, and a file name cannot contain a slash.",
+      "fix": "Replace \"/\" with \"-\" in your numbering (FA-2026-042 instead of FA/2026/042)."
+    }
+  },
+  "W_PARTY_001": {
+    "fr": {
+      "why": "La facture ne dit pas qui vend.",
+      "fix": "Ajoutez votre entreprise comme partenaire de rôle I-62 (fournisseur) avec matricule, raison sociale et adresse."
+    },
+    "en": {
+      "why": "The invoice does not say who is selling.",
+      "fix": "Add your company as a partner with role I-62 (supplier), with identifier, name and address."
+    }
+  },
+  "W_PARTY_002": {
+    "fr": {
+      "why": "Le fichier est envoyé par une entreprise et facturé au nom d'une autre. C'est normal si un prestataire émet pour votre compte, suspect dans les autres cas.",
+      "fix": "Si vous émettez vos propres factures, les deux matricules doivent être identiques : corrigez celui qui est faux."
+    },
+    "en": {
+      "why": "The file is sent by one company and invoiced in the name of another. This is normal if a provider issues on your behalf, suspicious otherwise.",
+      "fix": "If you issue your own invoices, both identifiers must be identical: fix the wrong one."
+    }
+  },
+  "W_PARTY_003": {
+    "fr": {
+      "why": "L'identité du client est une mention obligatoire. Sans elle, la facture n'est pas opposable et le client ne peut pas déduire la TVA.",
+      "fix": "Ajoutez le client comme partenaire de rôle I-64 (ou I-61)."
+    },
+    "en": {
+      "why": "The customer's identity is a mandatory mention. Without it the invoice cannot be relied on and the customer cannot deduct VAT.",
+      "fix": "Add the customer as a partner with role I-64 (or I-61)."
+    }
+  },
+  "W_PARTY_004": {
+    "fr": {
+      "why": "Le nom et l'adresse du client sont des mentions obligatoires de la facture.",
+      "fix": "Complétez la fiche client dans votre logiciel."
+    },
+    "en": {
+      "why": "The customer's name and address are mandatory mentions of the invoice.",
+      "fix": "Complete the customer record in your software."
+    }
+  },
+  "I_SIG_000": {
+    "fr": {
+      "why": "Seule une facture signée électroniquement et enregistrée par TTN a une valeur légale.",
+      "fix": "Rien à corriger à ce stade : signez le fichier avec votre certificat TunTrust juste avant l'envoi."
+    },
+    "en": {
+      "why": "Only an electronically signed invoice registered by TTN has legal value.",
+      "fix": "Nothing to fix at this stage: sign the file with your TunTrust certificate just before sending."
+    }
+  },
+  "E_SIG_001": {
+    "fr": {
+      "why": "Le fournisseur signe une seule fois ; TTN ajoute ensuite sa propre signature.",
+      "fix": "Supprimez la signature en double : le fichier a sans doute été signé deux fois."
+    },
+    "en": {
+      "why": "The supplier signs once; TTN then adds its own signature.",
+      "fix": "Remove the duplicate signature: the file was probably signed twice."
+    }
+  },
+  "E_SIG_002": {
+    "fr": {
+      "why": "TTN reconnaît la signature du fournisseur à son identifiant.",
+      "fix": "Paramétrez l'outil de signature pour utiliser l'identifiant « SigFrs »."
+    },
+    "en": {
+      "why": "TTN recognises the supplier's signature by its Id.",
+      "fix": "Configure the signing tool to use the Id \"SigFrs\"."
+    }
+  },
+  "E_SIG_003": {
+    "fr": {
+      "why": "La signature a été calculée avec une méthode de normalisation que TTN n'accepte pas : elle sera jugée invalide.",
+      "fix": "Paramétrez l'outil de signature sur la canonicalisation exclusive (xml-exc-c14n)."
+    },
+    "en": {
+      "why": "The signature was computed with a normalisation method TTN does not accept: it will be judged invalid.",
+      "fix": "Configure the signing tool for exclusive canonicalisation (xml-exc-c14n)."
+    }
+  },
+  "E_SIG_004": {
+    "fr": {
+      "why": "L'algorithme de signature n'est pas celui exigé par TTN.",
+      "fix": "Paramétrez l'outil de signature sur RSA-SHA256."
+    },
+    "en": {
+      "why": "The signature algorithm is not the one TTN requires.",
+      "fix": "Configure the signing tool for RSA-SHA256."
+    }
+  },
+  "E_SIG_005": {
+    "fr": {
+      "why": "L'algorithme d'empreinte n'est pas celui exigé par TTN.",
+      "fix": "Paramétrez l'outil de signature sur SHA-256."
+    },
+    "en": {
+      "why": "The digest algorithm is not the one TTN requires.",
+      "fix": "Configure the signing tool for SHA-256."
+    }
+  },
+  "E_SIG_006": {
+    "fr": {
+      "why": "La signature ne couvre pas la facture de la manière attendue par TTN.",
+      "fix": "L'outil de signature doit suivre les Spécifications de la Signature Fournisseur V3.0 : transmettez ce message à son éditeur."
+    },
+    "en": {
+      "why": "The signature does not cover the invoice the way TTN expects.",
+      "fix": "The signing tool must follow the Supplier Signature Specifications V3.0: forward this message to its vendor."
+    }
+  },
+  "E_SIG_007": {
+    "fr": {
+      "why": "Les propriétés de la signature (date, certificat, politique) ne sont pas elles-mêmes signées.",
+      "fix": "L'outil de signature doit produire une signature XAdES-B complète : transmettez ce message à son éditeur."
+    },
+    "en": {
+      "why": "The signature properties (time, certificate, policy) are not themselves signed.",
+      "fix": "The signing tool must produce a complete XAdES-B signature: forward this message to its vendor."
+    }
+  },
+  "E_SIG_008": {
+    "fr": {
+      "why": "Sans le certificat, TTN ne peut pas vérifier qui a signé.",
+      "fix": "Paramétrez l'outil de signature pour inclure le certificat dans la signature."
+    },
+    "en": {
+      "why": "Without the certificate, TTN cannot verify who signed.",
+      "fix": "Configure the signing tool to embed the certificate in the signature."
+    }
+  },
+  "E_SIG_009": {
+    "fr": {
+      "why": "La date de signature fait partie des informations exigées.",
+      "fix": "Paramétrez l'outil de signature pour inclure la date de signature."
+    },
+    "en": {
+      "why": "The signing time is part of the required information.",
+      "fix": "Configure the signing tool to include the signing time."
+    }
+  }
+}
