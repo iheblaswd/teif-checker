@@ -123,7 +123,7 @@ What it does:
   and drop. To try it without real data, load five fictitious invoices with
   `curl -X POST http://127.0.0.1:8000/api/invoices/sample`.
 - **List** the invoices with their verdict (rejected, to review, compliant)
-  and filter by verdict.
+  filter by verdict, and search by number, customer or file name.
 - **Open** an invoice: customer, amount, where it stands on the way to TTN
   (generated, checked, signed, filed), and each problem with its explanation
   and fix. Signing and filing are read from the file itself.
@@ -133,6 +133,7 @@ What it does:
 - **Customers**: the customers found on the invoices, with their number of
   invoices, the amount invoiced, and the customer records to fix (wrong
   matricule, missing address) listed first.
+- **Delete** one invoice or all of them, each with a second click to confirm.
 - French and English.
 
 What to know before using it with real data:
