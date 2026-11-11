@@ -13,6 +13,8 @@
     <div class="brand">teif-checker</div>
     <button type="button" class="nav-item" data-view="invoices" aria-current="page" data-i18n="navInvoices">Factures</button>
     <button type="button" class="nav-item" data-view="audit" data-i18n="navAudit">Audit</button>
+    <label for="lang" class="visually-hidden" data-i18n="language">Langue</label>
+    <select id="lang" class="lang"><option value="fr">Français</option><option value="en">English</option></select>
     <div class="side-foot">
       <p id="agent-mode"></p>
       <p data-i18n="storageNote">Les factures importées restent sur cet ordinateur.</p>
@@ -45,6 +47,7 @@
 </div>
 
 <script src="/static/i18n.js"></script>
+<script src="/static/i18n-en.js"></script>
 <script src="/static/core.js"></script>
 <script src="/static/list.js"></script>
 <script src="/static/filters.js"></script>
