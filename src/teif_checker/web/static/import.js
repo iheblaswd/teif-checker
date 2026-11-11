@@ -1,4 +1,4 @@
-// Importing: several XML files, ZIP archives, drag and drop, and the examples.
+// Importing: several XML files, ZIP archives, by button or drag and drop.
 (function () {
   const el = TEIF.el;
   const $ = TEIF.$;
@@ -62,18 +62,7 @@
     });
     const label = el("label", "button primary", TEIF.t("importFiles"));
     label.htmlFor = "file";
-    const samples = el("button", "button", TEIF.t("loadSamples"));
-    samples.type = "button";
-    samples.addEventListener("click", async () => {
-      status(TEIF.t("importing"));
-      try {
-        const body = await TEIF.api("/api/invoices/sample?lang=" + TEIF.lang, { method: "POST" });
-        await done(body.imported, []);
-      } catch (error) {
-        status(TEIF.t("importFailed", { name: TEIF.t("loadSamples") }), true);
-      }
-    });
-    box.replaceChildren(input, label, samples);
+    box.replaceChildren(input, label);
   }
 
   const pane = $("list-pane");

@@ -120,7 +120,8 @@ If your computer blocks the `teif-web` launcher, run
 What it does:
 
 - **Import** one or several TEIF files, or a ZIP of them, by button or drag
-  and drop. "Exemples" loads five fictitious invoices.
+  and drop. To try it without real data, load five fictitious invoices with
+  `curl -X POST http://127.0.0.1:8000/api/invoices/sample`.
 - **List** the invoices with their verdict (rejected, to review, compliant)
   and filter by verdict.
 - **Open** an invoice: customer, amount, where it stands on the way to TTN
