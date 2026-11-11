@@ -20,6 +20,7 @@ from . import agent
 from .routes import ask
 from .routes import audit
 from .routes import check
+from .routes import clients
 from .routes import invoice_delete
 from .routes import invoice_detail
 from .routes import invoice_import
@@ -46,6 +47,7 @@ app.include_router(invoice_detail.router)
 app.include_router(invoice_delete.router)
 app.include_router(invoice_zip.router)
 app.include_router(audit.router)
+app.include_router(clients.router)
 app.include_router(invoice_sample.router)
 pages.mount(app)
 
