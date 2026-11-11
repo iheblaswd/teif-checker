@@ -15,6 +15,7 @@ from typing import Any
 from fastapi import FastAPI
 
 from .. import __version__
+from . import agent
 from .routes import check
 from .routes import sample
 
@@ -23,7 +24,7 @@ app = FastAPI(title="teif-checker", version=__version__, docs_url="/api/docs", r
 
 @app.get("/api/health")
 def health() -> dict[str, Any]:
-    return {"status": "ok", "version": __version__}
+    return {"status": "ok", "version": __version__, "agent": "ai" if agent.configured() else "offline"}
 
 
 app.include_router(check.router)
