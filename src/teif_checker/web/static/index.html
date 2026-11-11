@@ -15,6 +15,8 @@
   </div>
   <div class="actions">
     <span id="file-name" class="muted"></span>
+    <label for="lang" class="visually-hidden" data-i18n="language">Langue</label>
+    <select id="lang" class="button"><option value="fr">Français</option><option value="en">English</option></select>
     <input id="file" type="file" accept=".xml,text/xml,application/xml" class="visually-hidden">
     <label for="file" class="button" data-i18n="chooseFile">Choisir une facture</label>
     <button id="sample" type="button" class="button" data-i18n="trySample">Essayer l'exemple</button>
@@ -45,6 +47,7 @@
 </main>
 
 <script src="/static/i18n.js"></script>
+<script src="/static/i18n-en.js"></script>
 <script src="/static/app.js"></script>
 <script src="/static/report.js"></script>
 <script src="/static/agent.js"></script>

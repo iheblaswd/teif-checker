@@ -101,6 +101,42 @@ for finding in result.findings:
     print(finding.code, finding.line, finding.message)
 ```
 
+## The web interface
+
+A page with the compliance report on the left and an agent on the right that
+answers questions about it.
+
+![The report with the agent panel](docs/interface.png)
+
+```bash
+pip install -e ".[web]"
+teif-web                         # http://127.0.0.1:8000
+```
+
+Drop a TEIF file, or click "Essayer l'exemple". Select a problem and ask a
+question about it; with nothing selected the agent answers about the whole
+report. French and English.
+
+How the agent works:
+
+- The engine decides what is wrong. The agent only explains: it receives the
+  findings and their explanations and is instructed to answer from them, never
+  to add or dismiss a problem, to flag inferred checks as such and not to give
+  tax advice. Text from the invoice is passed as data, not instructions.
+- With `ANTHROPIC_API_KEY` set, answers are written by Claude (model
+  `claude-haiku-5-5` by default, change it with `TEIF_AGENT_MODEL`). Each
+  question is billed to that key, and the findings plus a few lines of the
+  invoice around the selected problem are sent to Anthropic's API. Do not
+  expose the page publicly with your key without a usage limit.
+- Without a key, the agent replies from the explanation catalogue and says
+  so. It cannot answer a free question in that mode.
+- The server keeps nothing: no invoice and no conversation is stored.
+
+What is tested: the API, the prompt the model receives, the fallback, and the
+page in a real browser in catalogue mode. The live call to Claude was not
+exercised during development (no key was available), so try it with your own
+key before a demo.
+
 ## The Claude plugin
 
 `plugin/` holds two skills: `check-teif-invoice` and `audit-teif-invoices`.
