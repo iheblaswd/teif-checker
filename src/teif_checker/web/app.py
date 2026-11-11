@@ -16,6 +16,7 @@ from fastapi import FastAPI
 
 from .. import __version__
 from .routes import check
+from .routes import sample
 
 app = FastAPI(title="teif-checker", version=__version__, docs_url="/api/docs", redoc_url=None)
 
@@ -26,6 +27,7 @@ def health() -> dict[str, Any]:
 
 
 app.include_router(check.router)
+app.include_router(sample.router)
 
 
 def main() -> None:
