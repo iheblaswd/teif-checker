@@ -5,7 +5,7 @@
 //   "lang"     the language changed
 (function () {
   const state = (TEIF.state = {
-    view: "invoices", filter: null, invoices: [], counts: {}, current: null,
+    view: "invoices", filter: null, search: "", invoices: [], counts: {}, current: null,
     selected: null, history: [], mode: null,
   });
   const listeners = {};
