@@ -20,6 +20,7 @@ from . import agent
 from .routes import ask
 from .routes import check
 from .routes import invoice_import
+from .routes import invoice_list
 from .routes import pages
 from .routes import sample
 
@@ -35,6 +36,7 @@ app.include_router(check.router)
 app.include_router(sample.router)
 app.include_router(ask.router)
 app.include_router(invoice_import.router)
+app.include_router(invoice_list.router)
 pages.mount(app)
 
 
