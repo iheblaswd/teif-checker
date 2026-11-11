@@ -1,3 +1,9 @@
+/* Medium screens: no room for a fixed assistant column, it goes below the problems. */
+@media (max-width: 1320px) {
+  .detail { grid-template-columns: minmax(0, 1fr); }
+  .assistant { position: static; max-height: none; }
+  .messages { max-height: 360px; }
+}
 /* Narrow screens: the three columns stack, the sidebar becomes a top bar. */
 @media (max-width: 1040px) {
   .app { grid-template-columns: 1fr; }

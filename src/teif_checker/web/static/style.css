@@ -13,7 +13,7 @@ h3 { font-size: 16px; font-weight: 800; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :focus-visible, input[type="file"]:focus-visible + label { outline: 3px solid #1b45c9; outline-offset: 2px; }
 
-.app { display: grid; grid-template-columns: 220px minmax(280px, 360px) minmax(0, 1fr); min-height: 100vh; }
+.app { display: grid; grid-template-columns: 220px minmax(260px, 320px) minmax(0, 1fr); min-height: 100vh; }
 
 .side { background: var(--forest); color: #fff; padding: 20px 14px; display: flex; flex-direction: column; gap: 6px; }
 .brand { font-weight: 800; font-size: 18px; padding: 0 14px 14px; }
@@ -58,7 +58,8 @@ h3 { font-size: 16px; font-weight: 800; }
 .detail-pane, .audit-pane { padding: 22px 24px; min-width: 0; }
 .audit-pane { grid-column: 2 / -1; display: flex; flex-direction: column; gap: 16px; }
 .audit-pane[hidden], .list-pane[hidden], .detail-pane[hidden] { display: none; }
-.detail { display: flex; flex-direction: column; gap: 16px; max-width: 860px; }
+.detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); gap: 20px; align-items: start; }
+.detail-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .detail[hidden] { display: none; }
 .detail-head .line { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .detail-head .total { font-size: 18px; font-weight: 700; }
@@ -80,16 +81,18 @@ h3 { font-size: 16px; font-weight: 800; }
 .finding .title { font-weight: 700; }
 .note { font-size: 13px; color: var(--muted); }
 
-.assistant { padding: 16px; border-radius: 12px; background: var(--mint); display: flex; flex-direction: column; gap: 10px; }
+/* The assistant stays in view on the right while the problems scroll. */
+.assistant { position: sticky; top: 16px; max-height: calc(100vh - 32px); padding: 16px; border-radius: 12px; background: var(--mint); display: flex; flex-direction: column; gap: 10px; }
 .assistant:empty { display: none; }
-.messages { display: flex; flex-direction: column; gap: 10px; max-height: 360px; overflow-y: auto; }
+.messages { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
 .messages:empty { display: none; }
 .message { flex-shrink: 0; max-width: 90%; padding: 10px 14px; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .message.user { align-self: flex-end; background: var(--forest); color: #fff; }
 .message.assistant-reply { align-self: flex-start; background: var(--card); }
 .message.pending { color: var(--muted); font-style: italic; }
 .suggestions { display: flex; gap: 6px; flex-wrap: wrap; }
-.ask { display: flex; gap: 8px; margin: 0; }
+.ask { display: flex; gap: 8px; margin: 0; flex-wrap: wrap; }
+.ask .button { flex: 0 0 auto; }
 .ask input { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; }
 .detail-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .detail-actions:empty { display: none; }
