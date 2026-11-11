@@ -1,0 +1,9 @@
+{
+  "_comment": "Tunisian tax parameters used by the fiscal rules. They change with finance laws: review this file every January and after any loi de finances rectificative.",
+  "reviewed": "2026-11",
+  "vat_rates": [0, 7, 13, 19],
+  "vat_rates_source": "Code de la TVA: taux général 19 %, taux réduits 13 % et 7 % (en vigueur depuis le 1er janvier 2018)",
+  "stamp_duty": "1.000",
+  "stamp_duty_source": "Droit de timbre sur les factures: 1 dinar par facture (à confirmer avec votre expert-comptable)",
+  "stamp_duty_document_types": ["I-11", "I-13"]
+}
