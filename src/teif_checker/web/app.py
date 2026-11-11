@@ -1,0 +1,37 @@
+"""The web application.
+
+    pip install -e ".[web]"
+    teif-web                      # http://127.0.0.1:8000
+
+Set ANTHROPIC_API_KEY to let the agent answer free questions; without it the
+agent replies from the explanation catalogue.
+"""
+
+from __future__ import annotations
+
+import os
+from typing import Any
+
+from fastapi import FastAPI
+
+from .. import __version__
+
+app = FastAPI(title="teif-checker", version=__version__, docs_url="/api/docs", redoc_url=None)
+
+
+@app.get("/api/health")
+def health() -> dict[str, Any]:
+    return {"status": "ok", "version": __version__}
+
+
+def main() -> None:
+    import uvicorn
+
+    # Local by default: the page receives invoices, so it is not exposed
+    # unless the operator asks for it.
+    uvicorn.run(app, host=os.environ.get("TEIF_WEB_HOST", "127.0.0.1"),
+                port=int(os.environ.get("TEIF_WEB_PORT", "8000")))
+
+
+if __name__ == "__main__":
+    main()
