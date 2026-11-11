@@ -29,6 +29,7 @@ TEIF.strings.en = {
   unsignedHint: "to sign before sending",
   severity: { error: "Blocking", warning: "To review", info: "Information" },
   line: "line",
+  times: "times",
   fix: "Fix: ",
   inferred: "Coherence check inferred from the official definitions: no text mandates it.",
   nothing: "No problem detected: TTN should accept this file.",

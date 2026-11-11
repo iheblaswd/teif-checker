@@ -31,3 +31,17 @@ def test_garbage_is_a_report_not_a_crash():
 
 def test_oversized_upload_is_refused():
     assert client.post("/api/check", content=b"x" * (MAX_BYTES + 1)).status_code == 413
+
+
+def test_identical_findings_are_grouped_and_counted(valid_xml):
+    xml = valid_xml.replace('lang="fr"', 'lang="tn"')  # the same defect on three lines
+    report = client.post("/api/check", content=xml.encode()).json()
+    same = [f for f in report["findings"] if f["code"] == "E_XSD_004"]
+    assert len(same) == 1 and same[0]["count"] == 3 and len(same[0]["lines"]) == 3
+    assert report["errors"] == 1
+
+
+def test_one_wrong_identifier_everywhere_is_one_point_to_review(valid_xml):
+    xml = valid_xml.replace("7654321CAM000", "1234567AAM000").replace("1234567RAM000", "1234567AAM000")
+    report = client.post("/api/check", content=xml.encode()).json()
+    assert [f["code"] for f in report["findings"] if f["code"] == "W_MF_003"] == ["W_MF_003"]
