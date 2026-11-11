@@ -8,10 +8,11 @@ from pathlib import Path
 
 import xmlschema
 
-from .model import DS_NS, ERROR, Document, Finding, RuleInfo
+from .model import DS_NS, ERROR, WARNING, Document, Finding, RuleInfo
 
 LAYER = "xsd"
 SOURCE = "XSD TEIF 1.8.8"
+BUNDLED_VERSION = (1, 8, 8)
 _DIR = Path(__file__).parent / "schemas"
 
 RULES = {
@@ -36,6 +37,12 @@ RULES = {
     "E_XSD_007": RuleInfo(ERROR, LAYER, SOURCE,
         fr="La valeur est trop longue ({detail}).",
         en="The value is too long ({detail})."),
+    "W_VER_001": RuleInfo(WARNING, LAYER, "version du schéma embarqué",
+        fr="Le fichier déclare TEIF {value}, plus récent que le schéma {bundled} utilisé par cet "
+           "outil : il a été contrôlé avec les règles {bundled}, le résultat peut donc différer "
+           "de celui de TTN.",
+        en="The file declares TEIF {value}, newer than the {bundled} schema this tool uses: it "
+           "was checked with the {bundled} rules, so the result may differ from TTN's."),
     "E_XSD_008": RuleInfo(ERROR, LAYER, SOURCE,
         fr="Non-conformité au schéma : {detail}",
         en="Schema violation: {detail}"),
@@ -86,9 +93,28 @@ def _classify(error: xmlschema.XMLSchemaValidationError, lang: str = "fr") -> tu
     return "E_XSD_008", {"detail": reason}
 
 
+def declared_version(doc: Document) -> tuple[int, ...] | None:
+    """The TEIF version the file declares, as a tuple, or None if unreadable."""
+    value = doc.root.get("version", "")
+    return tuple(int(part) for part in value.split(".")) if re.fullmatch(r"\d+(\.\d+){1,3}", value) else None
+
+
+def newer_than_bundled(doc: Document) -> bool:
+    version = declared_version(doc)
+    return version is not None and version > BUNDLED_VERSION
+
+
 def check(doc: Document) -> list[Finding]:
     findings: list[Finding] = []
+    newer = newer_than_bundled(doc)
+    if newer:
+        # The schema we ship cannot judge a version it does not know. Saying
+        # "TTN will reject this" would be false: report the limit instead.
+        findings.append(doc.finding("W_VER_001", RULES["W_VER_001"], doc.root, value=doc.root.get("version"),
+                                    bundled=".".join(map(str, BUNDLED_VERSION))))
     for error in _schema(doc.signed).iter_errors(doc.tree):
+        if newer and error.path == "/TEIF" and "version=" in (error.reason or ""):
+            continue
         classified = _classify(error, doc.lang)
         if classified is None:
             continue

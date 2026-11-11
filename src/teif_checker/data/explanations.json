@@ -488,5 +488,15 @@
       "why": "The signing time is part of the required information.",
       "fix": "Configure the signing tool to include the signing time."
     }
+  },
+  "W_VER_001": {
+    "fr": {
+      "why": "TTN publie régulièrement de nouvelles versions du format. Cet outil embarque le schéma d'une version précise : pour une version plus récente, il ne peut pas garantir que son verdict est celui de TTN, dans un sens comme dans l'autre.",
+      "fix": "Rien à corriger dans la facture. Mettez l'outil à jour avec le schéma de la nouvelle version, ou validez le fichier sur l'environnement de test de TTN."
+    },
+    "en": {
+      "why": "TTN regularly publishes new versions of the format. This tool ships the schema of one specific version: for a newer one it cannot guarantee that its verdict is TTN's, either way.",
+      "fix": "Nothing to fix in the invoice. Update the tool with the new version's schema, or validate the file on TTN's test environment."
+    }
   }
 }

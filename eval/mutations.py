@@ -58,6 +58,8 @@ MUTATIONS: list[Mutation] = [
     Mutation("wrong-root", "E_XSD_001",
              lambda x: x.replace("<TEIF ", "<Invoice ").replace("</TEIF>", "</Invoice>"),
              description="a non-TEIF document"),
+    Mutation("newer-teif-version", "W_VER_001", swap('version="1.8.8"', 'version="1.8.9"'),
+             description="a version the bundled schema does not know: a warning, not a rejection"),
     Mutation("missing-version", "E_XSD_002", swap(' version="1.8.8"', "")),
     Mutation("missing-invoice-number-element", "E_XSD_003",
              swap("<DocumentIdentifier>FA-2026-00042</DocumentIdentifier>\n", "")),
