@@ -1,0 +1,8 @@
+{
+  "name": "teif-checker",
+  "version": "0.1.0",
+  "description": "Checks Tunisian e-invoices (TEIF / El Fatoora) before they are sent to TTN, and explains every problem in plain business language with the fix.",
+  "author": { "name": "Iheb Lassoued" },
+  "license": "MIT",
+  "keywords": ["e-invoicing", "tunisia", "teif", "el-fatoora", "ttn", "erp", "compliance"]
+}
