@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>teif-checker</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><rect x="1" y="1" width="24" height="24" rx="6" fill="currentColor"></rect><path d="M7 13.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    <span>teif-checker</span>
+  </div>
+  <div class="actions">
+    <span id="file-name" class="muted"></span>
+    <input id="file" type="file" accept=".xml,text/xml,application/xml" class="visually-hidden">
+    <label for="file" class="button" data-i18n="chooseFile">Choisir une facture</label>
+    <button id="sample" type="button" class="button" data-i18n="trySample">Essayer l'exemple</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section id="report" class="report" aria-live="polite">
+    <div id="dropzone" class="dropzone">
+      <h1 data-i18n="welcomeTitle">Contrôlez une facture électronique tunisienne</h1>
+      <p class="muted" data-i18n="welcomeText">Déposez ici un fichier TEIF (XML), ou choisissez-le. Le contrôle est fait par le moteur ; l'agent explique ensuite le résultat.</p>
+      <p id="error" class="error" role="alert" hidden></p>
+    </div>
+  </section>
+
+  <aside id="agent" class="agent" aria-labelledby="agent-title">
+    <h2 id="agent-title" data-i18n="agentTitle">Demander à l'agent</h2>
+    <p id="agent-scope" class="muted" data-i18n="agentIdle">Chargez une facture pour poser vos questions.</p>
+    <div id="messages" class="messages" aria-live="polite"></div>
+    <div id="suggestions" class="suggestions"></div>
+    <form id="ask" class="ask">
+      <label for="question" class="visually-hidden" data-i18n="yourQuestion">Votre question</label>
+      <input id="question" type="text" autocomplete="off" maxlength="1000" disabled data-i18n-placeholder="askPlaceholder" placeholder="Posez une question sur cette facture">
+      <button id="send" type="submit" class="button primary" disabled data-i18n="send">Envoyer</button>
+    </form>
+    <p id="agent-mode" class="muted small"></p>
+  </aside>
+</main>
+
+<script src="/static/i18n.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
